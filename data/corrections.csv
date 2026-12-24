@@ -5,3 +5,8 @@ AMZN,2024-08-01,timing,DMH,AMC,"Amazon investor relations, Q2 2024 results","cal
 AXP,2024-04-19,timing,DMH,BMO,"American Express Business Wire announcement, Q1 2024 results",results scheduled for ~7:00 AM ET
 DIS,2024-02-07,timing,AMC,AMC,manual check by project owner,"verified, no change; last after-close release before Disney switched to before-open"
 DIS,2024-05-07,timing,BMO,BMO,manual check by project owner,"verified, no change; first before-open release after the switch"
+AMGN,2023-01-31,timing,AMC,AMC,"PR Newswire, Amgen Q4 2022 results, 2023-01-31 16:01 ET","verified, no change; random sample check (sample_check.py, seed 42)"
+CAT,2023-01-31,timing,BMO,BMO,"PR Newswire, Caterpillar Q4 2022 results, 2023-01-31 06:30 ET","verified, no change; random sample check (sample_check.py, seed 42)"
+GOOGL,2025-10-29,timing,AMC,AMC,"SEC 8-K (Item 2.02) accepted 2025-10-29 16:01:48 ET; Alphabet investor relations, Q3 2025 results","verified, no change; random sample check (sample_check.py, seed 42); earnings call at 5:30 PM ET"
+HD,2023-08-15,timing,BMO,BMO,"PR Newswire, Home Depot Q2 fiscal 2023 results, 2023-08-15 06:00 ET","verified, no change; random sample check (sample_check.py, seed 42)"
+UNH,2025-04-17,timing,BMO,BMO,"SEC 8-K accepted 2025-04-17 06:01:37 ET, UnitedHealth Q1 2025 results","verified, no change; random sample check (sample_check.py, seed 42)"

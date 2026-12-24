@@ -24,7 +24,7 @@ longer matches the raw data.
 
 ## Open data issues
 
-- [ ] Decide on a second source to cross-check all 360 dates (e.g. SEC 8-K Item 2.02 filing dates), or document Yahoo as the only source. Only the 4 flagged records were checked by hand.
+- [ ] Decide on a second source to cross-check all 360 dates (e.g. SEC 8-K Item 2.02 filing dates), or document Yahoo as the only source. Only 11 events were checked by hand: the 4 flagged records, 2 DIS records and 5 random ones.
 - [x] DIS switched from AMC to BMO in 2024: verified at the switch point (2024-02-07 AMC, 2024-05-07 BMO), no change.
 - [ ] Note the survivorship bias: the universe is the *current* Dow (GOOGL joined 2026-06-29, NVDA and SHW joined 2024-11-08, AMZN joined 2024-02-26), not the members at each event date.
 
@@ -59,6 +59,11 @@ Method notes (for the write-up):
 - [x] README: overview, research questions, method, results table, the three charts, Findings and Limitations (the owner's text, copied verbatim from findings.md, which was then deleted), how to run, repository structure, data sources and corrections
 - [x] "How to run" steps tested end to end in a fresh clone. All steps run. The re-run results match the committed `results/summary.csv` to within 1e-7 in the means and medians, which is rounding-level.
 
+## Done: random sample check (2026-12-24)
+
+- [x] `src/sample_check.py`: draws 5 random events (seed 42), excluding events already in `data/corrections.csv`
+- [x] AMGN 2023-01-31, CAT 2023-01-31, GOOGL 2025-10-29, HD 2023-08-15, UNH 2025-04-17: timing verified against press releases or SEC 8-K acceptance times, no change. Recorded in `data/corrections.csv`, so a new run draws a different sample.
+
 ## Next (optional)
 - [ ] Optional: tests that allow for clustered events (e.g. calendar-time portfolios or the Kolari-Pynnönen adjustment)
 - [ ] Optional: split by BMO/AMC or by sector
@@ -68,3 +73,4 @@ Method notes (for the write-up):
 
 - 2026-11-11 — Day 2: event windows and abnormal returns built in SQL; NVDA and CVX windows verified by hand.
 - 2026-11-12 — Day 4: final README assembled; how-to-run steps verified in a fresh clone.
+- 2026-12-24 — Random sample of 5 events checked by hand; no corrections needed.
