@@ -68,8 +68,9 @@ prices move more when new information arrives.
 ## Limitations
 
 - **Data quality:** Prices and earnings dates come from Yahoo Finance, an
-  unofficial source, via the yfinance library. We checked 9 of the 360
-  events by hand (4 suspect records and 5 random ones) and corrected 2.
+  unofficial source, via the yfinance library. We checked 11 of the 360
+  events by hand (4 suspect records, 2 around Disney's timing switch and
+  5 random ones) and corrected 2.
 - **Independence:** The tests treat the 360 earnings events as independent.
   In practice most companies report within the same few weeks each quarter,
   often on the same day, and share sector news and market mood, so the
@@ -121,6 +122,9 @@ python src/charts.py
 
 # 9. Print example windows for hand-checking (optional)
 python src/spot_check.py
+
+# 10. Draw 5 random unchecked events for hand-checking (optional)
+python src/sample_check.py
 ```
 
 Step 3 downloads fresh data, so your numbers can differ slightly from the committed results. Yahoo revises its data over time, and adjusted prices are rescaled after each new dividend. If Yahoo changes one of the corrected records, step 4 stops and reports which correction no longer matches.
@@ -147,6 +151,7 @@ earnings-event-study/
 │   ├── build_events.py        runs sql/*.sql in order
 │   ├── quality_report.py      data and event-window checks
 │   ├── spot_check.py          prints example windows for hand-checking
+│   ├── sample_check.py        draws random unchecked events for hand-checking
 │   ├── analyze.py             t-tests -> results/summary.csv
 │   └── charts.py              charts -> figures/
 ├── results/summary.csv        test results
@@ -158,4 +163,4 @@ earnings-event-study/
 
 - **Prices and earnings dates:** [Yahoo Finance](https://finance.yahoo.com) via the [`yfinance`](https://github.com/ranaroussi/yfinance) package. This is an unofficial, scraped source with no guarantee of accuracy. The raw data and the DuckDB database are not committed. Anyone can rebuild them with steps 3 and 4 above.
 - **Universe:** The 30 Dow members as of November 2026, which includes Alphabet (GOOGL). Alphabet replaced Verizon on 2026-06-29 ([S&P Dow Jones Indices announcement](https://press.spglobal.com/2026-06-23-Alphabet-Set-to-Join-and-Honeywell-International-to-Remain-in-Dow-Jones-Industrial-Average)).
-- **`data/corrections.csv`:** Manual fixes to the Yahoo earnings data, each with its source and a note. The raw CSVs are never edited. `src/load.py` applies each correction after loading, and it stops with an error if a correction no longer matches the raw data. Rows where `old_value` equals `new_value` record a manual check that found no change was needed. The file currently corrects two timings (AMZN 2024-08-01 and AXP 2024-04-19, both from midday to AMC/BMO) and records four verified records (AMGN 2023-10-31, CVX 2023-07-23, DIS 2024-02-07, DIS 2024-05-07).
+- **`data/corrections.csv`:** Manual fixes to the Yahoo earnings data, each with its source and a note. The raw CSVs are never edited. `src/load.py` applies each correction after loading, and it stops with an error if a correction no longer matches the raw data. Rows where `old_value` equals `new_value` record a manual check that found no change was needed. The file currently corrects two timings (AMZN 2024-08-01 and AXP 2024-04-19, both from midday to AMC/BMO) and records nine verified records: AMGN 2023-10-31, CVX 2023-07-23, DIS 2024-02-07 and DIS 2024-05-07, plus a random sample of five (AMGN 2023-01-31, CAT 2023-01-31, GOOGL 2025-10-29, HD 2023-08-15, UNH 2025-04-17).
